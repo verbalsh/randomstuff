@@ -1,0 +1,3 @@
+Overview of this repository and how to run the Ada file browser.
+
+The file browser lives under src/ and reads .ntf note files from the current directory.

@@ -1,0 +1,5 @@
+obj/
+src/*.o
+src/*.ali
+src/file_browser
+file_browser
