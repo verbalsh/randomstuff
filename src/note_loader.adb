@@ -9,8 +9,13 @@ package body Note_Loader is
    use Ada.Strings.Unbounded.Text_IO;
    use Ada.Text_IO;
 
+   function Note_File_Path (File_Name : String) return String is
+   begin
+      return Ada.Directories.Base_Name (File_Name) & ".ntf";
+   end Note_File_Path;
+
    function Load_Note (File_Name : String) return Unbounded_String is
-      Note_Path : constant String := File_Name & ".ntf";
+      Note_Path : constant String := Note_File_Path (File_Name);
       File      : File_Type;
       Line      : Unbounded_String;
       Result    : Unbounded_String := Null_Unbounded_String;

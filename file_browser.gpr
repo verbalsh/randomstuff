@@ -2,5 +2,14 @@ project File_Browser is
    for Source_Dirs use ("src");
    for Main use ("file_browser.adb");
    for Object_Dir use "obj";
-   for Exec_Dir use ".";
+   for Exec_Dir use "src";
+   for Create_Dir use "obj";
+
+   package Compiler is
+      for Default_Switch ("Ada") use ("-gnat2012");
+   end Compiler;
+
+   package Builder is
+      for Executable ("file_browser.adb") use "file_browser";
+   end Builder;
 end File_Browser;

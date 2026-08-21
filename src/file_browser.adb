@@ -19,11 +19,6 @@ procedure File_Browser is
    Current : Directory_List.File_Index := Files'First;
    Running : Boolean := True;
 
-   function Note_Path (File_Name : String) return String is
-   begin
-      return File_Name & ".ntf";
-   end Note_Path;
-
    procedure Put_Line_Truncated (Text : String; Max_Col : Integer) is
    begin
       if Max_Col <= 0 or else Text'Length = 0 then
@@ -188,7 +183,7 @@ procedure File_Browser is
       Terminal.Draw_Horizontal_Rule (Positive (Split_Row));
 
       Terminal.Move_Cursor (Positive (Split_Row), 1);
-      Put ("Note: " & Note_Path (Selected_Name));
+      Put ("Note: " & Note_Loader.Note_File_Path (Selected_Name));
 
       Wrap_And_Draw_Note
         (Note,
